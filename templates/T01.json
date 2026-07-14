@@ -1,0 +1,71 @@
+{
+ "code": "T01",
+ "naam": "WIJ WERKEN AAN",
+ "paginatype": "",
+ "collectie": "",
+ "velden": [
+  {
+   "veld": "header_intro",
+   "blok": "Header + intro (cta)",
+   "type": "Tekst (Titel + Paragraaf + Button)",
+   "verplicht": true,
+   "max": "Max. 50-75",
+   "aantal": "1",
+   "opmerking": "-"
+  },
+  {
+   "veld": "resultaten_cijfers",
+   "blok": "Blok met concrete resultaten (cijfermatig)",
+   "type": "Getal + Korte tekst",
+   "verplicht": true,
+   "max": "Max. 15 per resultaat",
+   "aantal": "46115",
+   "opmerking": "-"
+  },
+  {
+   "veld": "overzicht_pijlers",
+   "blok": "Overzicht met de 6 pijlers",
+   "type": "Tekst (Cards/Lijst)",
+   "verplicht": true,
+   "max": "Max. 30 per pijler",
+   "aantal": "6",
+   "opmerking": "-"
+  },
+  {
+   "veld": "tijdlijn",
+   "blok": "Tool: investeringstijdlijn (toen - nu - straks)",
+   "type": "Visueel + Tekst",
+   "verplicht": true,
+   "max": "Max. 40 per fase",
+   "aantal": "1 (met 3 fases)",
+   "opmerking": "-"
+  },
+  {
+   "veld": "carrousel_emotie",
+   "blok": "Carrousel met 'Emotionele laag'",
+   "type": "Afbeelding + Quote/Tekst + Link",
+   "verplicht": true,
+   "max": "Max. 40 per slide",
+   "aantal": "46145",
+   "opmerking": "verwijzingen naar bijpassende verhalen/interviews"
+  },
+  {
+   "veld": "pijler_verdieping",
+   "blok": "Overzicht met verdiepende pagina's per pijler",
+   "type": "Link blokken",
+   "verplicht": true,
+   "max": "Max. 15 per link",
+   "aantal": "6",
+   "opmerking": "zie home voor component"
+  },
+  {
+   "veld": "cta_contact",
+   "blok": "CTA / contact",
+   "type": "Button / Tekst",
+   "verplicht": true,
+   "max": "Max. 15",
+   "aantal": "1",
+   "opmerking": "-"
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "code": "T03",
+ "naam": "THEMAS DETAIL",
+ "paginatype": "",
+ "collectie": "",
+ "velden": [
+  {
+   "veld": "header",
+   "blok": "Header",
+   "type": "Tekst (Titel)",
+   "verplicht": true,
+   "max": "Max. 10",
+   "aantal": "1",
+   "opmerking": "-"
+  },
+  {
+   "veld": "resultaten_cijfers",
+   "blok": "Blok met concrete resultaten (cijfermatig)",
+   "type": "Getal + Korte tekst",
+   "verplicht": true,
+   "max": "Max. 15 per resultaat",
+   "aantal": "46115",
+   "opmerking": "-"
+  },
+  {
+   "veld": "overzicht_verdieping",
+   "blok": "Optioneel: overzicht met verdieping",
+   "type": "Tekst / Links",
+   "verplicht": false,
+   "max": "Max. 20 per item",
+   "aantal": "3",
+   "opmerking": "diagnosegroepen, kwaliteit van zorg, samen beslissen"
+  },
+  {
+   "veld": "vrije_tekst_1",
+   "blok": "Tekst",
+   "type": "Tekst (Rich text)",
+   "verplicht": true,
+   "max": "Max. 150",
+   "aantal": "1-2 alinea's",
+   "opmerking": "-"
+  },
+  {
+   "veld": "carrousel_emotie",
+   "blok": "Carrousel met 'Emotionele laag'",
+   "type": "Afbeelding + Quote/Tekst + Link",
+   "verplicht": true,
+   "max": "Max. 40 per slide",
+   "aantal": "46145",
+   "opmerking": "verwijzingen naar bijpassende verhalen/interviews"
+  },
+  {
+   "veld": "tijdlijn",
+   "blok": "Tool: investeringstijdlijn (toen - nu - straks)",
+   "type": "Visueel + Tekst",
+   "verplicht": true,
+   "max": "Max. 40 per fase",
+   "aantal": "1 (met 3 fases)",
+   "opmerking": "-"
+  },
+  {
+   "veld": "vrije_tekst_2",
+   "blok": "Tekst",
+   "type": "Tekst (Rich text)",
+   "verplicht": true,
+   "max": "Max. 150",
+   "aantal": "1-2 alinea's",
+   "opmerking": "-"
+  },
+  {
+   "veld": "cta_contact",
+   "blok": "CTA / contact",
+   "type": "Button / Tekst",
+   "verplicht": true,
+   "max": "Max. 15",
+   "aantal": "1",
+   "opmerking": "-"
+  }
+ ]
+}
