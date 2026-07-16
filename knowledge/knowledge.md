@@ -7,19 +7,19 @@ ALLEEN onderstaande bronnen + gegevens gebruiken. Verzin geen feiten. Ontbrekend
 URL's = huidige live URL’s.
 
 **Nierkracht**
-Samenwerkingsplatform van de Nierstichting en Niervereniging (NVN) om nierziekten te voorkomen, behandelen en genezen via gebundelde krachten
+De gezamenlijke kracht van de Nierstichting en de Niervereniging (NVN) — een samenwerkingsverband dat strijdt voor gezonde nieren en een beter leven met nierziekte
 
 **Coast to Coast fietstocht**
-Sponsorevenement waarbij deelnemers 500 kilometer fietsen om geld op te halen voor nierpatiënten
+Een 24-uurs fietsevenement waarbij deelnemers sponsorgeld ophalen voor de strijd tegen nierproblemen
 
 **Podcast Even tot Nier**
-Podcast die nierpatiënten informeert en bewustwording over nierziekten vergroot bij het brede publiek
+Een podcast die nierpatiënten en het grote publiek informeert over nierziekten via persoonlijke verhalen en ervaringsdeskundigen
 
 **European Kidney Health Alliance (EKHA)**
-Europees platform voor de strijd tegen nierziekten, waarbij de Nierstichting initiatiefnemer is
+Europees platform mede-opgericht door de Nierstichting om nierziekten op de Europese agenda te zetten en te pleiten voor betere zorg en onderzoek
 
-**Gezonde Generatie**
-Collectief van gezondheidsfondsen dat samenwerkt aan een gezonde voedselomgeving, met focus op de jeugd
+**Draagbare kunstnier**
+Innovatief onderzoeksproject gefinancierd door de Nierstichting dat dialyse overbodig moet maken en nierpatiënten meer vrijheid geeft
 
 ## Kennisbronnen (prioriteit hoog → laag)
 

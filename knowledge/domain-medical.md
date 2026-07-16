@@ -1,6 +1,6 @@
 # Medisch domein-pack (Nederland)
 
-Dit bestand wordt gebruikt door de Medical-critic tijdens de review-pipeline.
+Dit bestand wordt gebruikt door de Medical-critic tijdens de review-pipeline. Het is een universele basis voor de zorg-/gezondheidssector; toets de regels met de compliance of een zorgprofessional van de klant en vul klant-specifieke regels aan via het domein-aanvullingen-veld.
 
 ## Wettelijk kader
 
@@ -26,6 +26,16 @@ Dit zijn absolute blockers. Eén treffer = BLOCKER-flag, pagina mag nooit live.
 ❌ Verboden: "klinisch bewezen", "wetenschappelijk aangetoond" zonder concrete bronvermelding
 ✅ Alleen met bron: "uit [studie] blijkt..."
 *Reden: niet-onderbouwde bewijsclaims zijn misleidende reclame.*
+
+### 4. Onterecht gebruik van beschermde BIG-titels
+❌ Verboden: beschermde titels (arts, verpleegkundige, fysiotherapeut, tandarts, verloskundige, apotheker, gezondheidszorgpsycholoog, psychotherapeut) gebruiken of suggereren zonder BIG-registratie
+✅ Alleen bij aantoonbare BIG-registratie; anders een onbeschermde functieomschrijving
+*Reden: de Wet BIG beschermt deze titels; onterecht gebruik is strafbaar.*
+
+### 5. Publieksreclame voor receptplichtige geneesmiddelen
+❌ Verboden: wervende reclame richting het publiek voor uitsluitend-op-recept-geneesmiddelen (UR)
+✅ Alleen algemene, niet-wervende voorlichting; verwijs naar arts of apotheker
+*Reden: de Geneesmiddelenwet verbiedt publieksreclame voor receptplichtige middelen.*
 
 ## Nuance-Bumper — medische stellingen altijd afzwakken
 

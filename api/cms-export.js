@@ -15,16 +15,20 @@ export default async function handler(req, res) {
   if (!checkAuth(req, res)) return;
   let rows = [];
   try {
-    const spaceId = process.env.CONTENTFUL_SPACE_ID || '';
-    const envId   = process.env.CONTENTFUL_ENVIRONMENT_ID || 'master';
-    const typeId  = req.body?.collectionId || process.env.CONTENTFUL_CONTENT_TYPE_ID || '';
-    const params  = new URLSearchParams({ limit: 1000, ...(typeId ? { content_type: typeId } : {}) });
-    const r = await fetch('https://cdn.contentful.com/spaces/' + spaceId + '/environments/' + envId + '/entries?' + params, {
-      headers: { 'Authorization': 'Bearer ' + process.env.Claude }
-    });
-    if (!r.ok) return res.status(500).json({ error: 'Contentful fout: ' + r.status });
-    const d = await r.json();
-    rows = (d.items || []).map(it => ({ _id: it.sys.id, ...Object.fromEntries(Object.entries(it.fields).map(([k,v]) => [k, typeof v === 'object' && v !== null && !Array.isArray(v) ? JSON.stringify(v) : v])) }));
+    const collectionId = req.body?.collectionId || process.env.WEBFLOW_COLLECTION_ID || '';
+    if (!collectionId) return res.status(400).json({ error: 'Geef collectionId mee of stel WEBFLOW_COLLECTION_ID in' });
+    let allItems = [], offset = 0;
+    while (true) {
+      const r = await fetch('https://api.webflow.com/v2/collections/' + collectionId + '/items?limit=100&offset=' + offset, {
+        headers: { 'Authorization': 'Bearer ' + process.env.Claude }
+      });
+      if (!r.ok) return res.status(500).json({ error: 'Webflow fout: ' + r.status });
+      const d = await r.json();
+      allItems.push(...(d.items || []));
+      if (!d.pagination?.next) break;
+      offset += 100;
+    }
+    rows = allItems.map(it => ({ _id: it.id, ...it.fieldData }));
     if (!rows.length) return res.status(200).json({ base64: '', filename: 'export.xlsx', rows: 0, columns: [] });
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows), 'Export');

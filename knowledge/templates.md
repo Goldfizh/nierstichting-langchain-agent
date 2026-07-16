@@ -59,11 +59,10 @@ Extra intake (vóór schrijven, naast standaard):
 ### Case
 
 Extra intake (vóór schrijven, naast standaard):
-- Hoe mag de klant worden aangeduid? (naam, sector, of anoniem)
-- Wat was de situatie of het probleem vóór de samenwerking?
-- Wat is er concreet gedaan en in welke periode?
-- Wat zijn de meetbare resultaten?
-- Is er een quote beschikbaar? (letterlijk, inclusief naam en functie)
+- Wie is de hoofdpersoon in dit verhaal (patiënt, vrijwilliger, professional, donateur of partner)?
+- Wat is de persoonlijke drijfveer of het kantelpunt dat deze persoon in actie deed komen?
+- Welke concrete bijdrage of impact heeft deze persoon geleverd aan de strijd tegen nierziekten?
+- Is er een oproep tot actie die aansluit bij dit verhaal (doneren, vrijwilligerswerk, meedoen aan een evenement)?
 
 ### Social proof
 
@@ -71,6 +70,34 @@ Extra intake (vóór schrijven, naast standaard):
 - Wat is de letterlijke quote van de klant?
 - Naam, functie en organisatie van de bron?
 - Is er een concreet resultaat of getal te vermelden bij de quote?
+
+### Social B2C (Instagram/Facebook)
+
+Extra intake (vóór schrijven, naast standaard):
+- Is de content gericht op jongeren en actiedeelnemers, nierpatiënten en naasten, of donateurs en vrijwilligers?
+- Welk gevoel moet de post oproepen: energie en actie, verbondenheid en waardering, of empathie en hoop?
+- Is er een specifiek evenement, campagne of mijlpaal waaraan de post gekoppeld is?
+
+### Social Video B2C (TikTok)
+
+Extra intake (vóór schrijven, naast standaard):
+- Welke doelgroep staat centraal: jongeren, patiënten of donateurs?
+- Wat is de gewenste actie na het bekijken van de video (aanmelden, doneren, delen)?
+- Is er een persoonlijk verhaal of een concrete actie die visueel versterkt kan worden?
+
+### Social B2B (LinkedIn)
+
+Extra intake (vóór schrijven, naast standaard):
+- Richt de post zich op zorgprofessionals, wetenschappers, beleidsmakers of zakelijke partners?
+- Welke samenwerking of doorbraak staat centraal in deze post?
+- Is er een beleidsmatige of wetenschappelijke urgentie die benadrukt moet worden?
+
+### Nieuwsbrief/mailing
+
+Extra intake (vóór schrijven, naast standaard):
+- Is de nieuwsbrief gericht op patiënten en naasten, donateurs en vrijwilligers, of major donors?
+- Welk nieuws, welke doorbraak of welk verhaal staat centraal in deze editie?
+- Is er een concrete actie waartoe de lezer opgeroepen wordt (doneren, aanmelden, delen)?
 
 ## Case / Social proof
 
@@ -97,11 +124,10 @@ Principes:
 | 8 | Soft CTA | Uitnodigend. Aanspreekvorm uit brand.md. ≤2 zinnen. |
 
 Extra intake (vóór schrijven, naast standaard):
-- Hoe mag de klant worden aangeduid? (naam, sector, of anoniem)
-- Wat was de situatie of het probleem vóór de samenwerking?
-- Wat is er concreet gedaan en in welke periode?
-- Wat zijn de meetbare resultaten?
-- Is er een quote beschikbaar? (letterlijk, inclusief naam en functie)
+- Wie is de hoofdpersoon in dit verhaal (patiënt, vrijwilliger, professional, donateur of partner)?
+- Wat is de persoonlijke drijfveer of het kantelpunt dat deze persoon in actie deed komen?
+- Welke concrete bijdrage of impact heeft deze persoon geleverd aan de strijd tegen nierziekten?
+- Is er een oproep tot actie die aansluit bij dit verhaal (doneren, vrijwilligerswerk, meedoen aan een evenement)?
 
 ### Social proof snippet (kort)
 
@@ -167,6 +193,11 @@ NIET DOEN bij social B2C:
 - Lange volzinnen of H1/H2-koppen
 - Bedrijfsnaam in eerste zin
 
+Extra intake (vóór schrijven, naast standaard):
+- Is de content gericht op jongeren en actiedeelnemers, nierpatiënten en naasten, of donateurs en vrijwilligers?
+- Welk gevoel moet de post oproepen: energie en actie, verbondenheid en waardering, of empathie en hoop?
+- Is er een specifiek evenement, campagne of mijlpaal waaraan de post gekoppeld is?
+
 ### Social Video B2C — TikTok-script
 
 FORMAAT: Schrijf een gesproken script + tekst-overlay-suggesties. Geen alinea's: regels = momenten. Toon conversationeel en direct — schrijf zoals iemand het uitspreekt.
@@ -183,6 +214,11 @@ Script-regels:
 - Korte zinnen, ≤10 woorden per zin
 - Geen om-te-constructies ("om te bereiken" → "zo bereik je het")
 - Tekst-overlay emoji: maximaal 2 per video, alleen als visueel nodig
+
+Extra intake (vóór schrijven, naast standaard):
+- Welke doelgroep staat centraal: jongeren, patiënten of donateurs?
+- Wat is de gewenste actie na het bekijken van de video (aanmelden, doneren, delen)?
+- Is er een persoonlijk verhaal of een concrete actie die visueel versterkt kan worden?
 
 ### Social B2B — LinkedIn
 
@@ -204,6 +240,11 @@ NIET DOEN bij LinkedIn:
 - "Ik ben verheugd te mededelen" of "Trots te delen"
 - Ellipsis-cliffhanger na elke alinea om clicks te forceren
 - Meerdere externe links in de post zelf
+
+Extra intake (vóór schrijven, naast standaard):
+- Richt de post zich op zorgprofessionals, wetenschappers, beleidsmakers of zakelijke partners?
+- Welke samenwerking of doorbraak staat centraal in deze post?
+- Is er een beleidsmatige of wetenschappelijke urgentie die benadrukt moet worden?
 
 ## Landingspagina e-commerce
 
@@ -251,6 +292,11 @@ NIET DOEN bij mailings:
 - Meer dan 1 primaire CTA per mail
 - Afbeeldingen zonder alt-tekst (worden geblokkeerd bij veel e-mailclients)
 - Samengestelde zinnen die pas na 30 woorden tot de kern komen
+
+Extra intake (vóór schrijven, naast standaard):
+- Is de nieuwsbrief gericht op patiënten en naasten, donateurs en vrijwilligers, of major donors?
+- Welk nieuws, welke doorbraak of welk verhaal staat centraal in deze editie?
+- Is er een concrete actie waartoe de lezer opgeroepen wordt (doneren, aanmelden, delen)?
 
 ## Element-regels
 

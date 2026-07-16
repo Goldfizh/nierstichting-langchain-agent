@@ -64,7 +64,7 @@ Geeft `{ base64, filename, rows, columns }` terug. Decodeer base64 om de Excel t
 ```
 Herhaal tot `done: true`. Ondersteunt `create`, `update` (vereist kolom `_id`) en `upsert`.
 
-> **Excel-tip voor bulk upload:** zorg dat de kolomnamen exact overeenkomen met de veldsluggen in Contentful. Exporteer eerst via `/api/cms-export` voor de juiste headers.
+> **Excel-tip voor bulk upload:** zorg dat de kolomnamen exact overeenkomen met de veldsluggen in Webflow. Exporteer eerst via `/api/cms-export` voor de juiste headers.
 
 ## Content-tools (6)
 
@@ -75,7 +75,7 @@ Herhaal tot `done: true`. Ondersteunt `create`, `update` (vereist kolom `_id`) e
 | `write_page` | Nieuwe pagina schrijven |
 | `validate_output` | SEO + brand check |
 | `load_knowledge` | Merk- of productinfo opzoeken |
-| `publish_to_cms` | Publiceren naar Contentful |
+| `publish_to_cms` | Publiceren naar Webflow |
 
 ## Migratie-tools (7)
 
@@ -99,7 +99,7 @@ Na elke aanroep van `/api/agent` lopen drie critics parallel:
 | **Brand** | Toon, aanspreekvorm, verboden woorden, merkwaarden, guardrails |
 | **Strategy** | Paginatype-alignment, doelgroep-tone, CTA-logica, pijler-aanwezigheid |
 
-Plus domein-critic(s): **Juridisch (NL)**, **Medisch**. Deze gebruiken `knowledge/domain-<name>.md` als kennisbron.
+Plus domein-critic(s): **Medisch**. Deze gebruiken `knowledge/domain-<name>.md` als kennisbron.
 
 De **synthesizer** beslist op basis van alle rapporten:
 - **Groen** → publish-ready, roep `/api/publish` aan
@@ -110,6 +110,6 @@ Zet de pipeline uit door `api/agent.js` aan te passen (laat `runReview` achterwe
 
 ## CMS
 
-Platform: **Contentful**
+Platform: **Webflow**
 Endpoint: _zie `lib/tools/publish-cms.js`_
 API-key: `process.env.Claude`

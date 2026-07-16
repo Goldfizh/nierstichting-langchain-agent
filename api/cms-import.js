@@ -31,31 +31,29 @@ export default async function handler(req, res) {
   let created = 0, updated = 0, failed = 0;
   const results = [];
   try {
-    const spaceId = process.env.CONTENTFUL_SPACE_ID || '';
-    const envId   = process.env.CONTENTFUL_ENVIRONMENT_ID || 'master';
-    const typeId  = body.collectionId || process.env.CONTENTFUL_CONTENT_TYPE_ID || '';
-    const locale  = 'nl-NL';
+    const collectionId = body.collectionId || process.env.WEBFLOW_COLLECTION_ID || '';
+    if (!collectionId) return res.status(400).json({ error: 'Geef collectionId mee of stel WEBFLOW_COLLECTION_ID in' });
     for (const item of batch) {
-      const { _id, ...rawFields } = item;
-      const fields = Object.fromEntries(Object.entries(rawFields).map(([k, v]) => [k, { [locale]: v }]));
+      const { _id, _collectionId, ...fieldData } = item;
       const isUpdate = operation !== 'create' && _id;
       const url = isUpdate
-        ? 'https://api.contentful.com/spaces/' + spaceId + '/environments/' + envId + '/entries/' + _id
-        : 'https://api.contentful.com/spaces/' + spaceId + '/environments/' + envId + '/entries';
+        ? 'https://api.webflow.com/v2/collections/' + collectionId + '/items/' + _id
+        : 'https://api.webflow.com/v2/collections/' + collectionId + '/items';
       const r = await fetch(url, {
-        method: isUpdate ? 'PUT' : 'POST',
-        headers: { 'Authorization': 'Bearer ' + process.env.Claude, 'Content-Type': 'application/vnd.contentful.management.v1+json', 'X-Contentful-Content-Type': typeId },
-        body: JSON.stringify({ fields }),
+        method: isUpdate ? 'PATCH' : 'POST',
+        headers: { 'Authorization': 'Bearer ' + process.env.Claude, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ isArchived: false, isDraft: true, fieldData }),
       });
       if (r.ok) {
         const d = await r.json();
-        results.push({ success: true, id: d.sys.id });
+        results.push({ success: true, id: d.id, row: item.name || item.slug || item._id || '?' });
         isUpdate ? updated++ : created++;
       } else {
         const e = await r.text();
-        results.push({ success: false, error: 'HTTP ' + r.status + ': ' + e.slice(0, 150) });
+        results.push({ success: false, error: 'HTTP ' + r.status + ': ' + e.slice(0, 150), row: item.name || item.slug || '?' });
         failed++;
       }
+      await new Promise(r => setTimeout(r, 250));
     }
   } catch (err) {
     return res.status(500).json({ error: err.message });

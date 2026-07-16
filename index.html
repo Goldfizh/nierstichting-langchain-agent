@@ -391,7 +391,7 @@
   <div class="tab-panel active" id="tab-schrijf">
     <h1>Schrijf een pagina</h1>
     <p class="page-sub">Geef de agent een opdracht en hij schrijft een productieklare webpagina op basis van het merkprofiel, SEO-richtlijnen en de templates van Nierstichting.</p>
-    <div style="margin-bottom:24px;padding:14px 18px;border-radius:12px;background:var(--gradient-purple-soft);border:1px solid rgba(99,49,244,0.12);font-size:13.5px;color:var(--dark-grey)"><strong style="color:var(--purple-deep)">Review-pipeline actief:</strong> na elke generatie lopen 3 critics parallel (SEO/GEO, Brand, Strategy) + Juridisch, Medisch en beslist de synthesizer: groen / oranje / rood.</div>
+    <div style="margin-bottom:24px;padding:14px 18px;border-radius:12px;background:var(--gradient-purple-soft);border:1px solid rgba(99,49,244,0.12);font-size:13.5px;color:var(--dark-grey)"><strong style="color:var(--purple-deep)">Review-pipeline actief:</strong> na elke generatie lopen 3 critics parallel (SEO/GEO, Brand, Strategy) + Medisch en beslist de synthesizer: groen / oranje / rood.</div>
     <div class="card">
       <div class="card-header">
         <div class="card-icon">✍️</div>
@@ -528,8 +528,12 @@
       <div class="output-box" id="w-output">
         <div class="output-header">
           <span class="output-label">Pagina-content</span>
-          <div style="display:flex;gap:8px">
-            <button class="btn-secondary" id="w-raw-btn" onclick="toggleRawContent()" title="Schakel tussen rendered preview en raw markdown">Raw</button>
+          <div style="display:flex;gap:8px;align-items:center">
+            <div id="w-view-toggle" style="display:flex;border:1px solid var(--light-grey);border-radius:6px;overflow:hidden;font-size:13px">
+              <button class="btn-view" data-view="labeled" onclick="setContentView('labeled')" style="border:0;padding:6px 12px;cursor:pointer;background:transparent;color:var(--dark-grey);font:inherit" title="Toon per stuk tekst welk component en veld het is — voor review">Gelabeld</button>
+              <button class="btn-view" data-view="rendered" onclick="setContentView('rendered')" style="border:0;border-left:1px solid var(--light-grey);padding:6px 12px;cursor:pointer;background:transparent;color:var(--dark-grey);font:inherit" title="Opgemaakte preview zoals op de pagina">Rendered</button>
+              <button class="btn-view" data-view="raw" onclick="setContentView('raw')" style="border:0;border-left:1px solid var(--light-grey);padding:6px 12px;cursor:pointer;background:transparent;color:var(--dark-grey);font:inherit" title="Ruwe markdown">Raw</button>
+            </div>
             <button class="btn-secondary" onclick="copyOutput('w-content')" title="Plakken in CMS rich-text editor → echte hyperlinks. Plakken in markdown-editor → markdown-source als fallback.">Kopieer</button>
           </div>
         </div>
@@ -548,7 +552,7 @@
         <div class="card-icon">⚡</div>
         <div>
           <div class="card-title">Bulk pagina's genereren</div>
-          <div class="card-desc">Geef een lijst URLs op — de agent haalt elke pagina op, herschrijft hem volledig op basis van de merkregels en publiceert als concept in Contentful. Wordt verwerkt in batches van 3.</div>
+          <div class="card-desc">Geef een lijst URLs op — de agent haalt elke pagina op, herschrijft hem volledig op basis van de merkregels en publiceert als concept in Webflow. Wordt verwerkt in batches van 3.</div>
         </div>
       </div>
       <div class="card-when">
@@ -638,7 +642,7 @@
         <div class="card-icon">📥</div>
         <div>
           <div class="card-title">CMS exporteren naar Excel</div>
-          <div class="card-desc">Exporteert alle items uit je Contentful CMS-collectie naar een downloadbare Excel. Handig als startpunt voor bulk-bewerking of als backup.</div>
+          <div class="card-desc">Exporteert alle items uit je Webflow CMS-collectie naar een downloadbare Excel. Handig als startpunt voor bulk-bewerking of als backup.</div>
         </div>
       </div>
       <div class="card-when">
@@ -653,7 +657,7 @@
         <div class="card-icon">📤</div>
         <div>
           <div class="card-title">Excel importeren in CMS</div>
-          <div class="card-desc">Importeer een Excel-bestand of CSV in je Contentful CMS. Ondersteunt aanmaken, bijwerken en upsert. Verwerkt in batches van 10 rijen.</div>
+          <div class="card-desc">Importeer een Excel-bestand of CSV in je Webflow CMS. Ondersteunt aanmaken, bijwerken en upsert. Verwerkt in batches van 10 rijen.</div>
         </div>
       </div>
       <div class="card-when">
@@ -995,8 +999,10 @@
       const head = document.createElement('div');
       head.style.cssText = 'display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;gap:12px';
       const label = document.createElement('label');
-      label.style.cssText = 'font-size:11px;font-weight:600;font-family:monospace;color:' + (unknown ? '#b3261e' : 'var(--near-black)');
-      label.textContent = key;
+      label.style.cssText = 'font-size:11px;color:' + (unknown ? '#b3261e' : 'var(--near-black)');
+      // Platte-taal rol vooraan (voor content), technische sleutel erbij (voor CMS/dev).
+      label.innerHTML = '<span style="font-weight:600">' + escHtml(veldRol(key)) + '</span> '
+        + '<span style="font-family:monospace;color:var(--mid-grey)">' + escHtml(key) + '</span>';
       const specEl = document.createElement('span');
       specEl.style.cssText = 'font-size:11px;white-space:nowrap;color:' + (over || unknown ? '#b3261e' : 'var(--mid-grey)');
       const specTxt = spec
@@ -1095,20 +1101,129 @@
     return out.join('\n');
   }
 
-  let _rawMode = false;
-  function toggleRawContent() {
-    _rawMode = !_rawMode;
-    const el = document.getElementById('w-content');
-    const btn = document.getElementById('w-raw-btn');
-    if (_rawMode) {
-      el.textContent = el.dataset.raw || '';
-      el.classList.add('raw-mode');
-      btn.textContent = 'Rendered';
-    } else {
-      el.innerHTML = renderMd(el.dataset.raw || '');
-      el.classList.remove('raw-mode');
-      btn.textContent = 'Raw';
+  // Platte-taal rol van een veld, afgeleid uit de sleutel (component.veld). Whitelabel:
+  // de componentfamilies zijn voor elke klant gelijk, dus dit is klant-onafhankelijk.
+  function veldRol(key) {
+    const k = String(key).replace(/\[\d+\]$/, '').toLowerCase();
+    const leaf = k.split('.').pop();
+    if (/^meta\.title$/.test(k)) return 'SEO-titel';
+    if (/^meta\.desc/.test(k)) return 'SEO-omschrijving';
+    if (/breadcrumb/.test(k)) return 'Breadcrumb';
+    if (/accordion/.test(k)) return (leaf === 'title' || /^h[1-6]$/.test(leaf)) ? 'FAQ-vraag' : 'FAQ-antwoord';
+    if (/vertical_card|card_|\bcard\b/.test(k)) {
+      if (leaf === 'subtitle') return 'Kaart-subtitel';
+      if (leaf === 'title' || /^h[1-6]$/.test(leaf)) return 'Kaart-titel';
+      return 'Kaart-tekst';
     }
+    if (/list_listitems/.test(k)) { if (/h3_title|^h[1-6]$/.test(leaf)) return 'Lijst-subkop'; if (leaf === 'title') return 'Lijst-titel'; }
+    if (/list_item|link_item|listitem/.test(k)) { if (leaf === 'title') return 'Item-titel'; if (leaf === 'subtitle') return 'Item-subtitel'; return 'Item-tekst'; }
+    if (/button/.test(k)) return 'Knop';
+    if (/text_link|\blink\b/.test(k)) return 'Link';
+    if (leaf === 'subtitle' || leaf === 'subkop') return 'Subtitel';
+    if (leaf === 'title' || leaf === 'h1') return 'Titel';
+    if (/^h2(_title)?$/.test(leaf)) return 'Kop';
+    if (/^h3(_title)?$/.test(leaf)) return 'Subkop';
+    if (/^h[45](_title)?$/.test(leaf)) return 'Tussenkop';
+    if (/^body(_?\d+)?$/.test(leaf) || leaf === 'text' || leaf === 'h6') return 'Tekst';
+    if (leaf === 'intro') return 'Intro';
+    if (leaf === 'disclaimer') return 'Disclaimer';
+    if (leaf === 'label') return 'Label';
+    return leaf ? leaf.replace(/_/g, ' ') : String(key);
+  }
+  // Platte-taal naam van een blok, afgeleid uit de bloksleutel.
+  function blokNaam(blok) {
+    const b = String(blok || '').toLowerCase();
+    if (b === '— cms / meta —' || b === '(overig)' || /^meta/.test(b)) return 'SEO / meta';
+    if (/hero/.test(b)) return 'Hero';
+    if (/carrousel|carousel|card/.test(b)) return 'Kaarten';
+    if (/accordion|faq/.test(b)) return 'FAQ';
+    if (/content|text_only|text-only|rich_text/.test(b)) return 'Tekstsectie';
+    if (/navbar|nav_/.test(b)) return 'Navigatie';
+    if (/footer/.test(b)) return 'Footer';
+    const p = String(blok).replace(/_section$/i, '').replace(/_\d+$/, '').replace(/_/g, ' ').trim();
+    return p ? p.charAt(0).toUpperCase() + p.slice(1) : String(blok);
+  }
+  // Gelabelde weergave: elk stuk tekst met zijn platte-taal rol (en de technische
+  // sleutel op hover) — de review-weergave. Leest uit de componentvelden.
+  function buildLabeledHtml(fields, tplCode) {
+    const esc = function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>'); };
+    const bare = function (k) { return k.replace(/\[\d+\]$/, ''); };
+    const blokHead = function (b) { return '<div style="margin:20px 0 8px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--purple)">' + esc(blokNaam(b)) + '</div>'; };
+    const row = function (k, val) { return '<div style="display:flex;gap:12px;align-items:baseline;padding:5px 0;border-top:1px solid var(--off-white)">'
+        + '<span style="flex:0 0 120px;font-size:11px;color:var(--mid-grey)" title="' + esc(k) + '">' + esc(veldRol(k)) + '</span>'
+        + '<span style="flex:1;color:var(--near-black)">' + esc(val) + '</span></div>'; };
+    const spec = (window.__SHEET_TEMPLATES__ || {})[tplCode];
+    const html = [];
+    const used = {};
+    if (spec && Array.isArray(spec.velden)) {
+      // Groepeer per blok → sub-component → instantie, gelijk aan de content-opbouw,
+      // zodat een kop en zijn tekst (en elke link met zijn omschrijving) bij elkaar
+      // blijven staan in plaats van per veldtype uit elkaar getrokken.
+      const subOf = function (blok, veld) { const rest = veld.indexOf(blok + '.') === 0 ? veld.slice(blok.length + 1) : veld; const p = rest.split('.'); return p.length > 1 ? p.slice(0, -1).join('.') : ''; };
+      const blokVolgorde = [], perBlok = {}, seenVeld = {};
+      spec.velden.forEach(function (v) { if (seenVeld[v.veld]) return; seenVeld[v.veld] = 1; const b = v.blok || '(overig)'; if (!perBlok[b]) { perBlok[b] = []; blokVolgorde.push(b); } perBlok[b].push(v); });
+      blokVolgorde.forEach(function (blok) {
+        const subVolgorde = [], perSub = {};
+        perBlok[blok].forEach(function (v) { const s = subOf(blok, v.veld); if (!(s in perSub)) { perSub[s] = []; subVolgorde.push(s); } perSub[s].push(v); });
+        const body = [];
+        subVolgorde.forEach(function (s) {
+          const velden = perSub[s];
+          let maxN = 1;
+          velden.forEach(function (v) { Object.keys(fields).forEach(function (k) { if (bare(k) === v.veld) { const m = k.match(/\[(\d+)\]$/); if (m) maxN = Math.max(maxN, parseInt(m[1], 10)); } }); });
+          for (let i = 1; i <= maxN; i++) {
+            const inst = [];
+            velden.forEach(function (v) {
+              const exact = maxN > 1 ? (fields[v.veld + '[' + i + ']'] !== undefined ? v.veld + '[' + i + ']' : null)
+                                     : (fields[v.veld] !== undefined ? v.veld : (fields[v.veld + '[1]'] !== undefined ? v.veld + '[1]' : null));
+              if (!exact) return;
+              used[exact] = 1;
+              const val = String(fields[exact] == null ? '' : fields[exact]).trim();
+              if (val) inst.push(row(exact, val));
+            });
+            if (inst.length) {
+              if (maxN > 1 && body.length) body.push('<div style="border-top:1px dashed var(--light-grey);margin:10px 0 2px"></div>');
+              Array.prototype.push.apply(body, inst);
+            }
+          }
+        });
+        if (body.length) { html.push(blokHead(blok)); Array.prototype.push.apply(html, body); }
+      });
+    }
+    // Velden buiten de spec (of geen spec beschikbaar): op bloknaam-prefix, sleutelvolgorde.
+    const restKeys = orderedFieldKeys(fields, tplCode || '').filter(function (k) { return !used[k] && String(fields[k] == null ? '' : fields[k]).trim(); });
+    if (restKeys.length) {
+      const order = [], groups = {};
+      restKeys.forEach(function (k) { const b = k.indexOf('.') >= 0 ? k.slice(0, k.indexOf('.')) : '(overig)'; if (!groups[b]) { groups[b] = []; order.push(b); } groups[b].push(k); });
+      order.forEach(function (b) { html.push(blokHead(b)); groups[b].forEach(function (k) { html.push(row(k, String(fields[k]).trim())); }); });
+    }
+    return html.join('');
+  }
+
+  // Weergave-schakelaar voor de Pagina-content: gelabeld (review) / rendered / raw.
+  let _contentView = 'labeled';
+  function setContentView(mode) {
+    _contentView = mode;
+    const el = document.getElementById('w-content');
+    if (!el) return;
+    const raw = el.dataset.raw || '';
+    const tpl = (lastPage && lastPage.template_used) || '';
+    const fields = (lastPage && lastPage.fields && typeof lastPage.fields === 'object' && Object.keys(lastPage.fields).length) ? lastPage.fields : null;
+    if (mode === 'raw') {
+      el.textContent = raw; el.classList.add('raw-mode');
+    } else if (mode === 'labeled') {
+      el.classList.remove('raw-mode');
+      const lab = fields ? buildLabeledHtml(fields, tpl) : '';
+      el.innerHTML = lab || ('<div style="font-size:13px;color:var(--dark-grey)">Geen componentvelden om te labelen — deze pagina is als vrije tekst gegenereerd (geen template-contract gekoppeld). Zie de uitleg in het Componentvelden-blok hierboven.</div>' + renderMd(raw));
+    } else {
+      el.classList.remove('raw-mode');
+      el.innerHTML = renderMd(raw);
+    }
+    const wrap = document.getElementById('w-view-toggle');
+    if (wrap) Array.prototype.forEach.call(wrap.querySelectorAll('button'), function (b) {
+      const on = b.getAttribute('data-view') === mode;
+      b.style.background = on ? 'var(--purple)' : 'transparent';
+      b.style.color = on ? '#fff' : 'var(--dark-grey)';
+    });
   }
 
   // ── Sheet-picker: autocomplete + briefing-load ──
@@ -1315,15 +1430,13 @@
       const _looksJson = /^\s*(\x60\x60\x60json|\{)/.test(_rawMd) && /\"?fields\"?\s*:/.test(_rawMd);
       if (_pf && _looksJson) _rawMd = '';
       _wContent.dataset.raw = _rawMd;
-      _wContent.classList.remove('raw-mode');
-      _wContent.innerHTML = renderMd(_rawMd);
-      _rawMode = false;
-      const _rawBtn = document.getElementById('w-raw-btn');
-      if (_rawBtn) _rawBtn.textContent = 'Raw';
       document.getElementById('w-output').classList.add('show');
       renderMetaFields(data.page || {});
       renderFieldsPanel(data.page || {});
       lastPage = data.page || { content: data.content };
+      // Default op de gelabelde review-weergave als er componentvelden zijn; anders
+      // de opgemaakte preview (bij vrij gegenereerde pagina's zonder contract).
+      setContentView(_pf ? 'labeled' : 'rendered');
       lastVerdict = data.verdict || null;
       lastReports = data.reports || null;
       // Generate-stap levert geen verdict; review is een aparte knop.
@@ -1408,10 +1521,11 @@
       lastPage = data.page || lastPage;
       const _wc = document.getElementById('w-content');
       _wc.dataset.raw = data.content || '';
-      _wc.classList.remove('raw-mode');
-      _wc.innerHTML = renderMd(data.content || '');
       renderMetaFields(lastPage);
       renderFieldsPanel(lastPage);
+      // Behoud de gekozen weergave; val terug op gelabeld als er velden zijn.
+      const _rvPf = lastPage && lastPage.fields && typeof lastPage.fields === 'object' && Object.keys(lastPage.fields).length;
+      setContentView(_contentView === 'raw' || _contentView === 'rendered' ? _contentView : (_rvPf ? 'labeled' : 'rendered'));
       const n = lastPage.revised_fields;
       setStatus('w-status', '✓ Feedback verwerkt' + (typeof n === 'number' ? ' (' + n + ' veld(en) aangepast)' : '') + '. Draai desgewenst opnieuw de review om te controleren.', 'success');
       document.getElementById('w-revise-btn').style.display = 'none';
